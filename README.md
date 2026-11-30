@@ -71,7 +71,7 @@ Un sistema único que lleva el stock **por prenda (talla y color) y por ubicaci�
 │       ├── Evidencias sistema/        Código fuente, evidencias de la app, pruebas y base de datos
 │       └── Presentación/              Presentación final y video de la demo
 └── Fase 3/                          Cierre
-    ├── Evidencias grupales/         Planilla de evaluación y material de presentación
+    ├── Evidencias grupales/         Presentación final y planilla de evaluación
     └── Evidencias individuales/     Diarios de reflexión 3.1 y autoevaluaciones 3.2
 ```
 
@@ -156,7 +156,7 @@ Uso de herramientas de IA durante el desarrollo: ver [big-curvas/docs/06_DESARRO
 
 | Tipo | Documento |
 |------|-----------|
-| Grupales | [Planilla de evaluación](Fase%203/Evidencias%20grupales/PLANILLA%20DE%20EVALUACI%C3%93N%20FASE%203%20.xlsx) · Presentación final: se agregará antes de la defensa |
+| Grupales | [Presentación final](Fase%203/Evidencias%20grupales/Big_Curvas_Presentacion_Capstone_Fase3.pptx) · [Planilla de evaluación](Fase%203/Evidencias%20grupales/PLANILLA%20DE%20EVALUACI%C3%93N%20FASE%203%20.xlsx) |
 | Diarios de reflexión 3.1 | [Martín Osorio](Fase%203/Evidencias%20individuales/Osorio_Martin_3.1_APT122_DiarioReflexionFase3.docx) · [Renato Espina](Fase%203/Evidencias%20individuales/Espina_Renato_3.1_APT122_DiarioReflexionFase3.docx) · [Benjamín Rojas](Fase%203/Evidencias%20individuales/Rojas_Benjamin_3.1_APT122_DiarioReflexionFase3%20.docx) |
 | Autoevaluaciones 3.2 | [Martín Osorio](Fase%203/Evidencias%20individuales/Osorio_Martin_3.2_APT122_Autoevaluaci%C3%B3nFase3.docx) · [Renato Espina](Fase%203/Evidencias%20individuales/Espina_Renato_3.2_APT122_Autoevaluaci%C3%B3nFase3.docx) · [Benjamín Rojas](Fase%203/Evidencias%20individuales/Rojas_Benjamin_3.2_APT122_Autoevaluaci%C3%B3nFase3.docx) |
 
@@ -191,7 +191,7 @@ El trabajo se hace en ramas cortas (`feat/NNN-nombre`, `fix/NNN-nombre`, `docs/N
 - [ ] Pruebas de aceptación con la clienta y las vendedoras
 - [x] Cambios, devoluciones y vales (etapa 9, ADR-021): reglas validadas con Belén el 26/11/2026 y publicados en la demo
 - [x] Mejoras de usabilidad (tandas A–D), publicadas en la demo
-- [ ] Presentación final: se agregará antes de la defensa
+- [x] Presentación final, disponible en la carpeta de la Fase 3
 - [ ] Manual de usuario y defensa
 
 ### Etapas del sistema
