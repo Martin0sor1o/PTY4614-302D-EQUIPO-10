@@ -52,7 +52,7 @@ Un sistema único que lleva el stock **por prenda (talla y color) y por ubicaci�
 ## Estructura del repositorio
 
 ```
-├── README.md                      [Manual de usuario](Fase%203/Evidencias%20grupales/Big_Curvas_Manual_Usuario_Fase3.pdf)   Este archivo
+├── README.md                        Este archivo
 ├── render.yaml                      Blueprint de Render (despliegue de la demo)
 ├── big-curvas/                      Sistema: código, pruebas y documentación técnica
 │   ├── src/                         Aplicación (Next.js) y lógica de negocio por módulos
@@ -71,7 +71,7 @@ Un sistema único que lleva el stock **por prenda (talla y color) y por ubicaci�
 │       ├── Evidencias sistema/        Código fuente, evidencias de la app, pruebas y base de datos
 │       └── Presentación/              Presentación final y video de la demo
 └── Fase 3/                          Cierre
-    ├── Evidencias grupales/         Presentación final, manual de usuario· y planilla de evaluación
+    ├── Evidencias grupales/         Presentación final, manual de usuario y planilla de evaluación
     └── Evidencias individuales/     Diarios de reflexión 3.1 y autoevaluaciones 3.2
 ```
 
