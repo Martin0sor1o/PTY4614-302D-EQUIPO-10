@@ -2,11 +2,19 @@
 
 Proyecto Capstone del **Equipo 10** · Sección PTY4614-302D · Duoc UC, sede San Bernardo.
 
-Sistema web que centraliza el **inventario, las ventas en tienda (POS) y los pedidos online** de **Big Curvas**, una tienda de ropa de tallas grandes de Rancagua que hasta ahora lleva su stock y sus ventas en Excel. La tienda opera con **una tienda física (Rancagua), una bodega** y ventas por **Instagram**.
+Sistema web que centraliza el **inventario, las ventas en tienda (POS) y los pedidos online** de **Big Curvas**, tienda de ropa de tallas grandes de Rancagua con **una tienda física, una bodega** y ventas por **Instagram**. Busca reemplazar el control en Excel, llevando el stock por prenda y ubicación.
 
-**Demo en línea:** <https://big-curvas-demo.onrender.com> (datos de ejemplo; el servicio gratuito se duerme con la inactividad y la primera visita puede tardar unos 50 segundos).
+**Demo en línea:** <https://big-curvas-demo.onrender.com> (datos de ejemplo). **Arranque en frío:** el servicio gratuito se duerme cuando no se usa y la primera visita puede tardar cerca de 1 minuto.
 
-> **Estado:** demo funcional completa (etapas 1 a 9), base de datos en Neon, autenticación real con contraseña y PIN, y **929 pruebas automáticas** aprobadas. La demo está publicada: la versión publicada es la de la rama `feature/demo` en el último despliegue manual. Incluye cambios, devoluciones y vales, cuyas reglas quedaron validadas con Belén el 26/11/2026; queda pendiente la puesta en producción con la clienta (ver [Limitaciones y próximos pasos](#limitaciones-y-próximos-pasos)).
+## Estado actual
+
+- **Sistema:** etapas 1 a 9 completas, incluidos los cambios, devoluciones y vales, con reglas validadas con Belén el 26/11/2026.
+- **Mejoras de usabilidad (tandas A–D):** avisos, progreso y estados de carga; respuesta clara al escanear en el punto de venta; la decisión de una aprobación a la vista en la caja, y gráficos en Reportes.
+- **Demo publicada:** commit `7a21aa4`, en línea desde el 28/11/2026 a las 18:17. Incluye las tandas A–D.
+- **Base de datos de la demo:** PostgreSQL en Neon.
+- **Autenticación real:** implementada, con contraseña para la administradora y PIN en el equipo de caja. La demo pública funciona en modo demo, sin contraseña.
+- **Pruebas automáticas** (30/11/2026, sobre `7a21aa4`): **929 de 929 aprobadas** en el perfil por omisión; en el perfil demo, **791 aprobadas y 2 omitidas** (793).
+- **Pendiente:** la puesta en producción con la clienta (ver [Limitaciones y próximos pasos](#limitaciones-y-próximos-pasos)).
 
 ---
 
@@ -63,22 +71,15 @@ Un sistema único que lleva el stock **por prenda (talla y color) y por ubicaci�
 │       ├── Evidencias sistema/        Código fuente, evidencias de la app, pruebas y base de datos
 │       └── Presentación/              Presentación final y video de la demo
 └── Fase 3/                          Cierre
-    ├── Evidencias grupales/         Informe final, presentación y planilla de evaluación
-    └── Evidencias individuales/     Diarios 3.1 y autoevaluaciones 3.2
+    ├── Evidencias grupales/         Planilla de evaluación y material de presentación
+    └── Evidencias individuales/     Diarios de reflexión 3.1 y autoevaluaciones 3.2
 ```
+
+La documentación técnica del sistema está en `big-curvas/docs/` (ver [Documentación técnica](#documentación-técnica)).
 
 ### Nombres de los entregables
 
-Se mantiene la convención de las fases anteriores:
-
-| Tipo | Patrón | Ejemplo |
-|------|--------|---------|
-| Individual | `Apellido_Nombre_<n°>_APT122_<Nombre>Fase<N>.docx` | `Osorio_Martin_2.1_APT122_DiarioReflexionFase2.docx` |
-| Grupal (guía o informe) | `<n°>_GuiaEstudiante_Fase_<N>_<Nombre>_APT_Equipo10.docx` | `2.6_GuiaEstudiante_Fase_2_Informe_Final_Proyecto_APT_Equipo10.docx` |
-| Presentación | `Big_Curvas_Presentacion_Capstone_Fase<N>.pptx` | `Big_Curvas_Presentacion_Capstone_Fase1.pptx` |
-| Planilla de evaluación | `PLANILLA DE EVALUACIÓN <ETAPA> FASE <N>.xlsx` | `PLANILLA DE EVALUACIÓN FINAL FASE 2.xlsx` |
-
-Para la Fase 3 los individuales son `Apellido_Nombre_3.1_APT122_DiarioReflexionFase3.docx` (diario) y `Apellido_Nombre_3.2_APT122_AutoevaluacionFase3.docx` (autoevaluación). Los archivos `borrar luego` de las carpetas de la Fase 3 son marcadores y se eliminan cuando se sube el documento real.
+Los documentos individuales siguen, en general, el patrón `Apellido_Nombre_<n°>_APT122_<Nombre>Fase<N>.docx`; por ejemplo, `Osorio_Martin_2.1_APT122_DiarioReflexionFase2.docx`. Los documentos grupales conservan el nombre con que se entregaron.
 
 ---
 
@@ -101,8 +102,9 @@ En la pantalla de ingreso aparece "Entrar como…" con tres usuarios de ejemplo 
 Para ejecutar las pruebas (necesitan Docker levantado):
 
 ```bash
-pnpm test         # 929 pruebas (Vitest, contra PostgreSQL real)
-pnpm test:demo    # las de la demo, como en el servicio publicado: sin AUTH_SECRET (793; 2 se saltan)
+pnpm test         # perfil por omisión (Vitest, contra PostgreSQL real)
+pnpm test:demo    # perfil demo, como en el servicio publicado: sin AUTH_SECRET
+pnpm test:all     # los dos perfiles, uno después del otro
 pnpm lint         # ESLint
 pnpm typecheck    # TypeScript
 ```
@@ -116,6 +118,10 @@ La demo corre en **Render** (servicio web gratuito) con la base de datos en **Ne
 - Guía paso a paso, límites del plan gratuito, respaldo y recuperación: [`big-curvas/docs/DEPLOY_RENDER.md`](big-curvas/docs/DEPLOY_RENDER.md)
 - Decisiones de despliegue y de autenticación (ADR-019 y ADR-020): [`big-curvas/docs/07_DECISIONES_Y_PREGUNTAS.md`](big-curvas/docs/07_DECISIONES_Y_PREGUNTAS.md)
 - Variables de entorno y rotación de secretos: [`big-curvas/docs/CREDENCIALES.md`](big-curvas/docs/CREDENCIALES.md)
+
+## Cobertura de pruebas
+
+En los cinco módulos críticos (aprobaciones, inventario, devoluciones, ventas y vales): **97,5 % de líneas medido el 27/11 en `3bc2a8c`, con 828 pruebas**. La cobertura no se ha vuelto a medir; después de esa fecha cambiaron los módulos de devoluciones y vales.
 
 ## Documentación técnica
 
@@ -131,6 +137,8 @@ Todo vive en [`big-curvas/docs/`](big-curvas/docs/00_README.md):
 | [Decisiones y preguntas](big-curvas/docs/07_DECISIONES_Y_PREGUNTAS.md) | Registro de decisiones (ADR) y preguntas abiertas |
 | [Plan de demostración](big-curvas/docs/DEMO_PLAN.md) | Guion y casos de prueba por etapa |
 
+Uso de herramientas de IA durante el desarrollo: ver [big-curvas/docs/06_DESARROLLO_CON_IA.md](big-curvas/docs/06_DESARROLLO_CON_IA.md).
+
 ---
 
 ## Entregables de la Fase 2
@@ -143,6 +151,14 @@ Todo vive en [`big-curvas/docs/`](big-curvas/docs/00_README.md):
 | Aplicación | [Código fuente](Fase%202/Evidencias%20proyecto/Evidencias%20sistema/A1_Codigo_fuente_Big_Curvas.pdf) · [Evidencias de la aplicación](Fase%202/Evidencias%20proyecto/Evidencias%20sistema/A2_Evidencias_de_la_aplicacion_Big_Curvas.pdf) · [Informe de pruebas](Fase%202/Evidencias%20proyecto/Evidencias%20sistema/A3_Informe_de_pruebas_automaticas_Big_Curvas.pdf) |
 | Base de datos | [Modelo de datos](Fase%202/Evidencias%20proyecto/Evidencias%20sistema/B1_Modelo_de_datos_Big_Curvas.pdf) · [Diccionario de datos](Fase%202/Evidencias%20proyecto/Evidencias%20sistema/B2_Diccionario_de_datos_Big_Curvas.xlsx) · [Script SQL](Fase%202/Evidencias%20proyecto/Evidencias%20sistema/B3_Script_base_de_datos_Big_Curvas.sql) |
 | Presentación | [Presentación final](Fase%202/Evidencias%20proyecto/Presentaci%C3%B3n/Presentacion_Ensayo_Final_Big_Curvas2.pptx) · [Video de la demo](Fase%202/Evidencias%20proyecto/Presentaci%C3%B3n/Demo_Big_curvas.mkv) |
+
+## Entregables de la Fase 3
+
+| Tipo | Documento |
+|------|-----------|
+| Grupales | [Planilla de evaluación](Fase%203/Evidencias%20grupales/PLANILLA%20DE%20EVALUACI%C3%93N%20FASE%203%20.xlsx) · Presentación final: se agregará antes de la defensa |
+| Diarios de reflexión 3.1 | [Martín Osorio](Fase%203/Evidencias%20individuales/Osorio_Martin_3.1_APT122_DiarioReflexionFase3.docx) · [Renato Espina](Fase%203/Evidencias%20individuales/Espina_Renato_3.1_APT122_DiarioReflexionFase3.docx) · [Benjamín Rojas](Fase%203/Evidencias%20individuales/Rojas_Benjamin_3.1_APT122_DiarioReflexionFase3%20.docx) |
+| Autoevaluaciones 3.2 | [Martín Osorio](Fase%203/Evidencias%20individuales/Osorio_Martin_3.2_APT122_Autoevaluaci%C3%B3nFase3.docx) · [Renato Espina](Fase%203/Evidencias%20individuales/Espina_Renato_3.2_APT122_Autoevaluaci%C3%B3nFase3.docx) · [Benjamín Rojas](Fase%203/Evidencias%20individuales/Rojas_Benjamin_3.2_APT122_Autoevaluaci%C3%B3nFase3.docx) |
 
 ## Ramas
 
@@ -174,7 +190,9 @@ El trabajo se hace en ramas cortas (`feat/NNN-nombre`, `fix/NNN-nombre`, `docs/N
 - [x] Autenticación real: contraseña para la administradora y PIN en el equipo de caja (ADR-020)
 - [ ] Pruebas de aceptación con la clienta y las vendedoras
 - [x] Cambios, devoluciones y vales (etapa 9, ADR-021): reglas validadas con Belén el 26/11/2026 y publicados en la demo
-- [ ] Manual de usuario, informe final, presentación y defensa
+- [x] Mejoras de usabilidad (tandas A–D), publicadas en la demo
+- [ ] Presentación final: se agregará antes de la defensa
+- [ ] Manual de usuario, informe final y defensa
 
 ### Etapas del sistema
 
@@ -191,6 +209,7 @@ El trabajo se hace en ramas cortas (`feat/NNN-nombre`, `fix/NNN-nombre`, `docs/N
 | 8 | Rediseño visual | ✅ |
 | 9 | Cambios, devoluciones y vales (reglas validadas con Belén el 26/11/2026) | ✅ |
 | — | Autenticación real (contraseña, dispositivo de caja y PIN) | ✅ |
+| — | Mejoras de usabilidad, tandas A–D | ✅ |
 
 ## Limitaciones y próximos pasos
 
@@ -200,6 +219,13 @@ El trabajo se hace en ramas cortas (`feat/NNN-nombre`, `fix/NNN-nombre`, `docs/N
 - **Seguridad pendiente:** sin segundo factor, sin recuperación de contraseña por correo y sin límite de intentos por dirección IP.
 - **Producción real:** falta la carga inicial de ubicaciones, catálogo y stock con datos de la tienda, el etiquetado de las prendas y la integración con la app de boletas.
 - **Pruebas de aceptación** con la clienta y las vendedoras antes de la puesta en marcha.
+
+Próximos pasos después de la defensa:
+
+1. Preparar la versión pública.
+2. Cambiar la rama que despliega Render de `feature/demo` a `main`.
+3. Cargar los datos reales de la tienda (ubicaciones, configuración, catálogo y stock).
+4. Cerrar con Belén las preguntas sobre devoluciones de pedidos online ya entregados (Q-01), envíos y retiro (P-11) y reportes (P-24).
 
 ## Equipo 10
 

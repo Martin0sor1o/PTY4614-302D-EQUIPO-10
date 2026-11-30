@@ -12,9 +12,11 @@ Supuesto de capacidad: **1 desarrollador ~20 h/semana con desarrollo asistido** 
 - **Boletas**: ya las emiten con una app (probablemente Vessi). En el MVP el POS registra el N° de boleta; baja el riesgo tributario.
 - Esfuerzo: **−1 a 2 semanas** respecto a v0.3.
 
-## 2. Estado actual (noviembre de 2026, rama `feature/demo`)
+## 2. Estado actual (29/11/2026, rama `feature/demo`)
 
-La demo está completa y publicada (Render + Neon). La versión publicada es la de la rama `feature/demo` en el último despliegue manual, e incluye los **cambios, devoluciones y vales** (etapa 9, ADR-021) y su migración. El sistema tiene **929 pruebas automáticas** aprobadas. Belén validó las reglas de devoluciones (S-01 a S-12) el 26/11/2026 (`PREGUNTAS_PARA_BELEN_DEVOLUCIONES.md`); sigue abierto cómo se devuelve o cambia un pedido online ya entregado (Q-01).
+La demo está completa y publicada (Render + Neon). La versión en línea es el commit `7a21aa4`, activo desde el 28/11/2026 a las 18:17, e incluye los **cambios, devoluciones y vales** (etapa 9, ADR-021) con su migración y las **mejoras de usabilidad (tandas A–D)**. Las tandas se fusionaron en `feature/demo` con los PR #16 a #19; el PR #20, de documentación, dejó la rama en `7a21aa4`. Belén validó las reglas de devoluciones (S-01 a S-12) el 26/11/2026 (`PREGUNTAS_PARA_BELEN_DEVOLUCIONES.md`); sigue abierto cómo se devuelve o cambia un pedido online ya entregado (Q-01).
+
+**Pruebas automáticas** (30/11/2026, sobre `7a21aa4`): **929 de 929 aprobadas** en el perfil por omisión; en el perfil demo, **791 aprobadas y 2 omitidas** (793).
 
 | Etapa de la demo | Estado |
 |------------------|--------|
@@ -36,6 +38,18 @@ La demo está completa y publicada (Render + Neon). La versión publicada es la 
 | Autenticación real (ADR-020): contraseña de la administradora, dispositivo de caja + PIN, sesiones, bloqueo por intentos, auditoría; la demo sigue igual con `DEMO_MODE` | ✅ |
 | Cambios y devoluciones (módulo `returns`) | ✅ Publicado en la demo; pendientes el canje de vales en pedidos online y Q-01 |
 | Bootstrap de datos y servicio con login real para producción | ⏳ Pendiente (ver F1) |
+| Tanda A: avisos de confirmación, botones con progreso, estados de carga y vacíos (PR #16) | ✅ Publicada en la demo |
+| Tanda B: respuesta al escanear en el POS, con destello, avisos claros y sonido opcional (PR #17) | ✅ Publicada en la demo |
+| Tanda C: la decisión de Belén a la vista en la caja (PR #18) | ✅ Publicada en la demo |
+| Tanda D: gráficos en Reportes, por medio de pago y de las últimas 8 semanas (PR #19) | ✅ Publicada en la demo |
+
+### Pendientes para después de la defensa
+
+- ⏳ Preparar la versión pública.
+- ⏳ Cambiar la rama que despliega Render de `feature/demo` a `main`.
+- ⏳ Hacer el bootstrap de datos reales (ver F1).
+- ⏳ Cerrar con Belén Q-01, P-11 y P-24 (sección 8).
+- ⏳ Limpiar las carpetas temporales de trabajo y el archivo local de conexión a la base.
 
 ## 3. Hoja de ruta
 
@@ -77,6 +91,7 @@ gantt
 - ✅ **6.5 Reportes y dashboard** para la administradora.
 - ✅ **7 Pulido y publicación** en Render (con la base en Neon, ADR-019).
 - ✅ **8 Rediseño visual** (dirección D, `DISENO.md`).
+- ✅ **Mejoras de usabilidad** (tandas A–D, PR #16 a #19).
 
 ### F1 – Fundaciones del sistema real
 Autenticación real (Belén con contraseña, vendedoras con PIN), backups, staging, permisos de BD de producción.
