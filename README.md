@@ -192,7 +192,7 @@ El trabajo se hace en ramas cortas (`feat/NNN-nombre`, `fix/NNN-nombre`, `docs/N
 - [x] Cambios, devoluciones y vales (etapa 9, ADR-021): reglas validadas con Belén el 26/11/2026 y publicados en la demo
 - [x] Mejoras de usabilidad (tandas A–D), publicadas en la demo
 - [ ] Presentación final: se agregará antes de la defensa
-- [ ] Manual de usuario, informe final y defensa
+- [ ] Manual de usuario y defensa
 
 ### Etapas del sistema
 
